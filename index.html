@@ -83,6 +83,12 @@
   ]
 }
 </script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.pgmanagement.ch/js/pa-WFA6_Mo6yIVDnurESbyeY.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -93,7 +99,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    :root { --nav-height: 92px; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 16px); }
     body { background: #F8F5EF; overflow-x: hidden; }
     p { text-wrap: pretty; }
     a { text-decoration: none; color: inherit; }
@@ -157,11 +164,41 @@
 
     .site-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      height: 76px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(20px, 5vw, 80px);
-      transition: background 0.4s ease, border-bottom 0.4s ease;
+      min-height: var(--nav-height);
+      padding: 22px 0;
+      transition: background 0.4s ease, border-bottom 0.4s ease, backdrop-filter 0.4s ease;
     }
-    .site-nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); }
+    .site-nav-inner {
+      max-width: 1360px; margin: 0 auto; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(32px, 5vw, 80px);
+      gap: 32px;
+    }
+    .site-nav-brand {
+      display: flex; align-items: baseline; gap: 10px;
+      flex-shrink: 0; min-width: 0;
+    }
+    .site-nav-links { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); flex-shrink: 0; }
+    .site-nav-link {
+      font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+      letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.60);
+    }
+    .site-nav-cta {
+      background: #B8924A; padding: 12px 26px;
+      font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; color: white;
+    }
+
+    @media (min-width: 641px) {
+      .site-nav { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+      .hero {
+        padding-top: calc(var(--nav-height) + clamp(72px, 8vh, 120px));
+      }
+      .hero-content {
+        justify-content: flex-start;
+        padding-top: clamp(12px, 2vh, 32px);
+      }
+    }
 
     .hero {
       position: relative; height: 100vh; min-height: 700px; overflow: hidden;
@@ -204,6 +241,14 @@
     .gallery-main { grid-column: span 2; position: relative; overflow: hidden; min-height: 240px; }
     .gallery-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
     .gallery-side-item { flex: 1; position: relative; overflow: hidden; min-height: 120px; }
+    .gallery-chambres {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-top: 12px; height: clamp(220px, 28vw, 320px);
+    }
+    .gallery-chambres-item { position: relative; overflow: hidden; min-height: 180px; }
+    .gallery-chambres-item img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+    }
 
     .situation-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
@@ -247,27 +292,48 @@
       display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .modal-panel {
-      position: relative; width: 100%; max-width: 560px;
-      background: #1B2F28; padding: clamp(40px, 6vw, 64px) clamp(28px, 5vw, 56px);
-      max-height: min(92vh, 900px); overflow-y: auto;
+      position: relative; width: 100%; max-width: 420px;
+      background: #1B2F28; padding: clamp(28px, 4vw, 36px) clamp(22px, 4vw, 32px);
+      max-height: min(88vh, 720px); overflow-y: auto;
     }
-    .modal-panel h3 { font-size: clamp(28px, 5vw, 38px); }
-    .modal-gold-line { width: 40px; height: 2px; background: #B8924A; margin-bottom: 28px; }
+    .modal-panel h3 { font-size: clamp(22px, 4vw, 28px); }
+    .modal-gold-line { width: 32px; height: 2px; background: #B8924A; margin-bottom: 18px; }
     .modal-panel-centered { text-align: center; }
     .modal-panel-centered .modal-gold-line { margin-left: auto; margin-right: auto; }
+    .modal-kicker {
+      font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; color: #B8924A; margin-bottom: 10px;
+    }
+    .modal-lead {
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300;
+      line-height: 1.65; color: rgba(255,255,255,0.58); margin-bottom: 22px;
+    }
+    .modal-panel .form-field { padding-bottom: 14px; margin-bottom: 14px; }
+    .modal-panel .form-label { font-size: 10px; margin-bottom: 8px; }
+    .modal-panel .form-input { padding: 12px 14px; font-size: 15px; }
+    .modal-panel .modal-consent { margin-bottom: 16px; gap: 10px; }
+    .modal-panel .modal-consent span { font-size: 11px; line-height: 1.55; }
+    .modal-panel .modal-submit { padding: 16px; }
     .modal-ref {
-      margin-top: 28px; padding: 12px 24px;
+      margin-top: 18px; padding: 8px 16px;
       border: 1px solid rgba(184,146,74,0.28); display: inline-block;
     }
+    .modal-ref span { font-size: 11px !important; }
     .modal-thanks-icon {
-      width: 56px; height: 56px; border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       background: rgba(184,146,74,0.14); border: 1px solid rgba(184,146,74,0.35);
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 28px; font-size: 24px; color: #B8924A;
+      margin: 0 auto 18px; font-size: 20px; color: #B8924A;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.18); background: none; cursor: pointer;
+      color: rgba(255,255,255,0.55); font-size: 16px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
     }
 
     @media (max-width: 1024px) {
-      html { scroll-padding-top: 88px; }
+      html { scroll-padding-top: calc(var(--nav-height) + 12px); }
       .property-card { grid-template-columns: 1fr !important; }
       .property-image { min-height: 420px !important; }
       .contact-grid { grid-template-columns: 1fr !important; }
@@ -285,12 +351,14 @@
     }
 
     @media (max-width: 640px) {
-      html { scroll-padding-top: 76px; }
-      .site-nav { height: 64px; }
+      :root { --nav-height: 64px; }
+      html { scroll-padding-top: calc(var(--nav-height) + 8px); }
+      .site-nav { min-height: var(--nav-height); padding: 14px 0; }
+      .site-nav-inner { padding: 0 20px; gap: 16px; }
       .hero {
         min-height: 100svh;
         height: auto;
-        padding: 64px 0 56px;
+        padding: var(--nav-height) 0 56px;
         display: flex;
         flex-direction: column;
       }
@@ -323,6 +391,8 @@
       .gallery-grid { grid-template-columns: 1fr !important; height: auto !important; }
       .gallery-main { grid-column: span 1 !important; min-height: 240px; }
       .gallery-side { flex-direction: column !important; grid-column: span 1; }
+      .gallery-chambres { grid-template-columns: 1fr; height: auto; }
+      .gallery-chambres-item { min-height: 220px; }
       .situation-grid { grid-template-columns: 1fr !important; }
       .situation-cell,
       .situation-cell:first-child,
@@ -341,20 +411,22 @@
       .footer-brand .footer-sep { display: none; }
       .footer-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
       .modal-overlay { align-items: flex-end; padding: 0; }
-      .modal-panel { max-height: 94vh; border-radius: 0; padding: 40px 24px 32px !important; }
+      .modal-panel { max-height: 90vh; border-radius: 0; padding: 28px 20px 24px !important; max-width: 100% !important; }
     }
   </style>
 </helmet>
 
 <!-- ─── NAVIGATION FIXE ─── -->
 <nav class="site-nav" aria-label="Navigation principale" style="background: {{ navBg }}; border-bottom: {{ navBorder }};">
-  <a href="#accueil" aria-label="SGARVL SA — Accueil" style="display: flex; align-items: baseline; gap: 10px;">
-    <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 500; color: white; letter-spacing: 0.5px;">SGARVL</span>
-    <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: #B8924A;">SA</span>
-  </a>
-  <div class="site-nav-links">
-    <a href="#biens" style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.60);" style-hover="color: white;">Biens</a>
-    <a href="#contact" style="background: #B8924A; padding: 13px 28px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: white;" style-hover="background: #C9A35A;">Contact</a>
+  <div class="site-nav-inner">
+    <a href="#accueil" class="site-nav-brand" aria-label="SGARVL SA — Accueil">
+      <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 500; color: white; letter-spacing: 0.5px;">SGARVL</span>
+      <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: #B8924A;">SA</span>
+    </a>
+    <div class="site-nav-links">
+      <a href="#biens" class="site-nav-link" style-hover="color: white;">Biens</a>
+      <a href="#contact" class="site-nav-cta" style-hover="background: #C9A35A;">Contact</a>
+    </div>
   </div>
 </nav>
 
@@ -472,6 +544,14 @@
         </div>
       </div>
     </div>
+    <div class="gallery-chambres">
+      <div class="gallery-chambres-item">
+        <img src="./images/chambre-1.jpg" alt="Chambre — appartement à Chalais" width="768" height="1024" loading="lazy">
+      </div>
+      <div class="gallery-chambres-item">
+        <img src="./images/chambre-2.jpg" alt="Chambre — appartement à Chalais" width="1024" height="768" loading="lazy">
+      </div>
+    </div>
     <div style="margin-top: 16px; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9B9B9B; text-align: center; letter-spacing: 1px;">Appartement 3 pièces · Chalais · Entièrement rénové</div>
   </div>
 </section>
@@ -537,7 +617,7 @@
           </div>
           <div>
             <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #B8924A; margin-bottom: 10px;">Email</div>
-            <a href="mailto:info@sgarvl.ch" style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.82); letter-spacing: 0.3px;" style-hover="color: #B8924A;">info@sgarvl.ch</a>
+            <!--email_off--><a href="mailto:info@sgarvl.ch" style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.82); letter-spacing: 0.3px;" style-hover="color: #B8924A;">info@sgarvl.ch</a><!--/email_off-->
           </div>
           <div>
             <div style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #B8924A; margin-bottom: 10px;">Référence</div>
@@ -607,13 +687,13 @@
 <sc-if value="{{ gateOpen }}" hint-placeholder-val="{{ false }}">
   <div class="modal-overlay" onClick="{{ closeGate }}">
     <div class="modal-panel {{ gatePanelClass }}" onClick="{{ stop }}">
-      <button onClick="{{ closeGate }}" style="position: absolute; top: 24px; right: 24px; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.18); background: none; cursor: pointer; color: rgba(255,255,255,0.55); font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center;" style-hover="border-color: #B8924A; color: white;">×</button>
+      <button onClick="{{ closeGate }}" class="modal-close" style-hover="border-color: #B8924A; color: white;">×</button>
 
       <sc-if value="{{ gateIsForm }}" hint-placeholder-val="{{ false }}">
         <div class="modal-gold-line"></div>
-        <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #B8924A; margin-bottom: 16px;">Accès à la brochure</div>
-        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: white; line-height: 1.12; margin-bottom: 16px;">Recevez le dossier complet</h3>
-        <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.58); margin-bottom: 36px;">Indiquez vos coordonnées pour consulter la brochure de l'appartement de Chalais.</p>
+        <div class="modal-kicker">Accès à la brochure</div>
+        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: white; line-height: 1.12; margin-bottom: 10px;">Recevez le dossier complet</h3>
+        <p class="modal-lead">Indiquez vos coordonnées pour consulter la brochure de l'appartement de Chalais.</p>
         <div style="display: flex; flex-direction: column; gap: 0;">
           <div class="form-field">
             <div class="form-label">Nom complet</div>
@@ -628,19 +708,19 @@
             <input type="tel" class="form-input" value="{{ gPhone }}" onChange="{{ setPhone }}" placeholder="+41 XX XXX XX XX" disabled="{{ gateSubmitting }}">
           </div>
           <input type="text" name="_honey" value="{{ gHoney }}" onChange="{{ setHoney }}" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px; opacity: 0; height: 0; width: 0;">
-          <label style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; cursor: pointer;">
-            <input type="checkbox" checked="{{ gConsent }}" onChange="{{ setConsent }}" disabled="{{ gateSubmitting }}" style="margin-top: 3px; accent-color: #B8924A; width: 16px; height: 16px; flex-shrink: 0;">
-            <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,0.42);">J'accepte que SGARVL SA utilise mes coordonnées pour me transmettre la brochure et me recontacter.</span>
+          <label class="modal-consent" style="display: flex; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" checked="{{ gConsent }}" onChange="{{ setConsent }}" disabled="{{ gateSubmitting }}" style="margin-top: 3px; accent-color: #B8924A; width: 14px; height: 14px; flex-shrink: 0;">
+            <span style="font-family: 'DM Sans', sans-serif; font-weight: 300; color: rgba(255,255,255,0.42);">J'accepte que SGARVL SA utilise mes coordonnées pour me transmettre la brochure et me recontacter.</span>
           </label>
-          <div style="min-height: 20px; margin-bottom: 16px;">
+          <div style="min-height: 16px; margin-bottom: 12px;">
             <sc-if value="{{ gateError }}" hint-placeholder-val="{{ false }}">
               <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: #D88A6A; letter-spacing: 0.3px;">{{ gateError }}</span>
             </sc-if>
           </div>
-          <button onClick="{{ submitGate }}" disabled="{{ gateSubmitting }}" style="background: {{ gateSubmitBg }}; padding: 20px; border: none; cursor: {{ gateSubmitCursor }}; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: white; opacity: {{ gateSubmitOpacity }};" style-hover="background: #C9A35A;">{{ gateSubmitLabel }}</button>
+          <button onClick="{{ submitGate }}" disabled="{{ gateSubmitting }}" class="modal-submit" style="background: {{ gateSubmitBg }}; border: none; cursor: {{ gateSubmitCursor }}; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: white; opacity: {{ gateSubmitOpacity }};" style-hover="background: #C9A35A;">{{ gateSubmitLabel }}</button>
           <div style="text-align: center;">
             <div class="modal-ref">
-              <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: rgba(255,255,255,0.36); letter-spacing: 0.5px;">Réf. · Chalais 3P · 53 m² · CHF 315'000.–</span>
+              <span style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.36); letter-spacing: 0.5px;">Réf. · Chalais 3P · 53 m² · CHF 315'000.–</span>
             </div>
           </div>
         </div>
@@ -649,12 +729,12 @@
       <sc-if value="{{ gateIsThanks }}" hint-placeholder-val="{{ false }}">
         <div class="modal-thanks-icon">✓</div>
         <div class="modal-gold-line"></div>
-        <div style="font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #B8924A; margin-bottom: 16px;">Merci</div>
-        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: white; line-height: 1.12; margin-bottom: 16px;">Votre demande est bien enregistrée</h3>
-        <p style="font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.58); margin-bottom: 40px;">Nous avons bien reçu vos coordonnées. Vous pouvez consulter la brochure dès maintenant — nous vous recontacterons si besoin.</p>
-        <button onClick="{{ openBrochure }}" style="background: #B8924A; padding: 20px 48px; border: none; cursor: pointer; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: white;" style-hover="background: #C9A35A;">Consulter la brochure →</button>
+        <div class="modal-kicker">Merci</div>
+        <h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: white; line-height: 1.12; margin-bottom: 10px;">Votre demande est bien enregistrée</h3>
+        <p class="modal-lead" style="margin-bottom: 24px;">Nous avons bien reçu vos coordonnées. Vous pouvez consulter la brochure dès maintenant — nous vous recontacterons si besoin.</p>
+        <button onClick="{{ openBrochure }}" class="modal-submit" style="background: #B8924A; border: none; cursor: pointer; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: white;" style-hover="background: #C9A35A;">Consulter la brochure →</button>
         <div class="modal-ref">
-          <span style="font-family: 'DM Sans', sans-serif; font-size: 12px; color: rgba(255,255,255,0.36); letter-spacing: 0.5px;">SGARVL SA · info@sgarvl.ch</span>
+          <span style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.36); letter-spacing: 0.5px;">SGARVL SA · <!--email_off-->info@sgarvl.ch<!--/email_off--></span>
         </div>
       </sc-if>
     </div>
@@ -839,8 +919,8 @@ class Component extends DCLogic {
       contactError, contactSuccess, contactSubmitting,
     } = this.state;
     return {
-      navBg: scrolled ? 'rgba(15,26,21,0.97)' : 'rgba(15,26,21,0)',
-      navBorder: scrolled ? '1px solid rgba(184,146,74,0.18)' : '1px solid transparent',
+      navBg: scrolled ? 'rgba(15,26,21,0.98)' : 'rgba(15,26,21,0.96)',
+      navBorder: scrolled ? '1px solid rgba(184,146,74,0.18)' : '1px solid rgba(184,146,74,0.08)',
       gateOpen, gateStep, gName, gEmail, gPhone, gHoney, gConsent, gateError, gateSubmitting,
       gateIsForm: gateStep === 'form',
       gateIsThanks: gateStep === 'thanks',
