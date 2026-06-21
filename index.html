@@ -17,9 +17,15 @@
 <meta property="og:title" content="SGARVL SA — Immobilier d'exception en Valais">
 <meta property="og:description" content="Appartement 3 pièces rénové à Chalais · 53 m² · CHF 315'000.– · Agence immobilière à Sion.">
 <meta property="og:url" content="https://sgarvl.ch/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sgarvl.ch/images/cuisine-2.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Appartement 3 pièces rénové à Chalais — cuisine">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SGARVL SA — Immobilier Valais">
 <meta name="twitter:description" content="Appartement 3 pièces à Chalais — entièrement rénové, 53 m², CHF 315'000.–">
+<meta name="twitter:image" content="https://sgarvl.ch/images/cuisine-2.jpg">
+<meta name="twitter:image:alt" content="Appartement 3 pièces rénové à Chalais — cuisine">
 <meta name="theme-color" content="#1B2F28">
 <script type="application/ld+json">
 {
@@ -50,6 +56,7 @@
       "@id": "https://sgarvl.ch/#listing-chalais",
       "name": "Appartement 3 pièces à Chalais",
       "description": "Appartement 3 pièces entièrement rénové au cœur de Chalais. Finitions contemporaines, luminosité généreuse, grande cave incluse.",
+      "image": "https://sgarvl.ch/images/cuisine-2.jpg",
       "numberOfRooms": 3,
       "floorSize": {
         "@type": "QuantitativeValue",
@@ -90,6 +97,7 @@
   plausible.init()
 </script>
 <script src="./support.js"></script>
+<script src="./image-slot.js"></script>
 </head>
 <body>
 <x-dc>
@@ -242,12 +250,24 @@
     .gallery-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
     .gallery-side-item { flex: 1; position: relative; overflow: hidden; min-height: 120px; }
     .gallery-chambres {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin-top: 12px; height: clamp(220px, 28vw, 320px);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-top: 12px;
     }
-    .gallery-chambres-item { position: relative; overflow: hidden; min-height: 180px; }
+    .gallery-chambres-item { position: relative; overflow: hidden; min-height: 180px; aspect-ratio: 4 / 3; }
     .gallery-chambres-item img {
       display: block; width: 100%; height: 100%; object-fit: cover;
+    }
+    .gallery-more {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin-top: 12px;
+    }
+    .gallery-more-item { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+    .gallery-more-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-group { margin-top: clamp(32px, 5vw, 48px); }
+    .gallery-group-title {
+      font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; color: #B8924A;
+      margin-bottom: 16px;
     }
 
     .situation-grid {
@@ -346,6 +366,8 @@
       .gallery-grid { grid-template-columns: 1fr 1fr !important; height: auto !important; }
       .gallery-main { grid-column: span 2 !important; min-height: 320px; }
       .gallery-side { flex-direction: row !important; grid-column: span 2; }
+      .gallery-chambres { grid-template-columns: 1fr 1fr; }
+      .gallery-more { grid-template-columns: 1fr 1fr; }
       .vendors-band { flex-direction: column !important; align-items: stretch !important; padding-bottom: clamp(48px, 8vw, 72px) !important; }
       .vendors-cta { width: 100%; text-align: center; white-space: normal !important; }
     }
@@ -391,8 +413,8 @@
       .gallery-grid { grid-template-columns: 1fr !important; height: auto !important; }
       .gallery-main { grid-column: span 1 !important; min-height: 240px; }
       .gallery-side { flex-direction: column !important; grid-column: span 1; }
-      .gallery-chambres { grid-template-columns: 1fr; height: auto; }
-      .gallery-chambres-item { min-height: 220px; }
+      .gallery-chambres { grid-template-columns: 1fr; }
+      .gallery-more { grid-template-columns: 1fr; }
       .situation-grid { grid-template-columns: 1fr !important; }
       .situation-cell,
       .situation-cell:first-child,
@@ -433,7 +455,7 @@
 <main id="contenu">
 <!-- ─── HERO ─── -->
 <section id="accueil" class="hero" aria-label="Présentation SGARVL SA">
-  <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="hero-bg" placeholder="Vue panoramique de Chalais ou du Valais" shape="rect" style="position: absolute; inset: 0; width: 100%; height: 100%;" hint-size="100%,100%" aria-label="Vue panoramique de Chalais ou du Valais"></x-import>
+  <image-slot id="hero-bg" src="./images/cuisine-2.jpg" placeholder="Vue panoramique de Chalais ou du Valais" shape="rect" style="position: absolute; inset: 0; width: 100%; height: 100%;" aria-label="Cuisine rénovée — appartement Chalais"></image-slot>
   <div style="position: absolute; inset: 0; background: linear-gradient(125deg, rgba(8,18,13,0.80) 0%, rgba(12,24,18,0.52) 55%, rgba(12,24,18,0.35) 100%);"></div>
   <div class="hero-content">
     <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #B8924A; margin-bottom: 28px;">Immobilier · Valais · Suisse</div>
@@ -462,7 +484,7 @@
     <article class="property-card" itemscope itemtype="https://schema.org/Apartment">
       <meta itemprop="name" content="Appartement 3 pièces à Chalais">
       <div class="property-image">
-        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="prop-cover" placeholder="Photo principale — appartement Chalais" shape="rect" style="position: absolute; inset: 0; width: 100%; height: 100%;" hint-size="100%,100%" aria-label="Photo principale de l'appartement à Chalais"></x-import>
+        <image-slot id="prop-cover" src="./images/cuisine-2.jpg" placeholder="Photo principale — appartement Chalais" shape="rect" style="position: absolute; inset: 0; width: 100%; height: 100%;" aria-label="Photo principale de l'appartement à Chalais"></image-slot>
         <div style="position: absolute; top: 28px; left: 28px; background: #B8924A; padding: 11px 22px;">
           <span style="font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: white;">Rénové à neuf</span>
         </div>
@@ -507,7 +529,11 @@
             </div>
             <div style="display: flex; align-items: center; gap: 12px;">
               <div style="width: 4px; height: 4px; background: #B8924A; border-radius: 50%; flex-shrink: 0;"></div>
-              <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: #4A4A4A;">Disponibilité à convenir</span>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: #4A4A4A;">Étage : rez</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 4px; height: 4px; background: #B8924A; border-radius: 50%; flex-shrink: 0;"></div>
+              <span style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: #4A4A4A;">Disponible de suite</span>
             </div>
           </div>
         </div>
@@ -530,27 +556,51 @@
 <!-- ─── GALERIE ─── -->
 <section class="section-pad-sm" style="background: white;" aria-labelledby="galerie-titre">
   <div class="container">
-    <h2 id="galerie-titre" class="visually-hidden">Galerie photos — Appartement Chalais</h2>
+    <h2 id="galerie-titre" style="font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: #1B2F28; line-height: 1.1; margin-bottom: clamp(24px, 4vw, 40px);">Galerie photos</h2>
     <div class="gallery-grid">
       <div class="gallery-main">
-        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="g-sejour" placeholder="Séjour — pièce de vie rénovée" shape="rect" style="width: 100%; height: 100%;" hint-size="100%,100%" aria-label="Séjour — pièce de vie rénovée"></x-import>
+        <image-slot id="g-sejour" src="./images/salon-3.jpg" placeholder="Séjour — pièce de vie rénovée" shape="rect" style="width: 100%; height: 100%;" aria-label="Séjour — pièce de vie rénovée"></image-slot>
       </div>
       <div class="gallery-side">
         <div class="gallery-side-item">
-          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="g-cuisine" placeholder="Cuisine équipée" shape="rect" style="width: 100%; height: 100%;" hint-size="100%,100%" aria-label="Cuisine équipée"></x-import>
+          <image-slot id="g-cuisine" src="./images/cuisine.jpg" placeholder="Cuisine équipée" shape="rect" style="width: 100%; height: 100%;" aria-label="Cuisine équipée"></image-slot>
         </div>
         <div class="gallery-side-item">
-          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="g-sdb" placeholder="Salle de bain rénovée" shape="rect" style="width: 100%; height: 100%;" hint-size="100%,100%" aria-label="Salle de bain rénovée"></x-import>
+          <image-slot id="g-entree" src="./images/entree-3.jpg" placeholder="Entrée" shape="rect" style="width: 100%; height: 100%;" aria-label="Entrée de l'appartement"></image-slot>
         </div>
       </div>
     </div>
+    <div class="gallery-group">
+      <h3 class="gallery-group-title">Chambres</h3>
     <div class="gallery-chambres">
       <div class="gallery-chambres-item">
-        <img src="./images/chambre-1.jpg" alt="Chambre — appartement à Chalais" width="768" height="1024" loading="lazy">
+        <img src="./images/chambre.jpg" alt="Chambre — appartement à Chalais" loading="lazy">
       </div>
       <div class="gallery-chambres-item">
-        <img src="./images/chambre-2.jpg" alt="Chambre — appartement à Chalais" width="1024" height="768" loading="lazy">
+        <img src="./images/chambre-2.jpg" alt="Chambre — appartement à Chalais" loading="lazy">
       </div>
+      <div class="gallery-chambres-item">
+        <img src="./images/chambre-3.jpg" alt="Chambre — appartement à Chalais" loading="lazy">
+      </div>
+    </div>
+    </div>
+    <div class="gallery-group">
+      <h3 class="gallery-group-title">Séjour · Cuisine · Entrée · Bureau</h3>
+    <div class="gallery-more">
+      <div class="gallery-more-item"><img src="./images/cuisine.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/salon.jpg" alt="Séjour — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/salon-3.jpg" alt="Séjour — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/salon-4.jpg" alt="Séjour — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/salon-5.jpg" alt="Séjour — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/cuisine-2.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/cuisine-3.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/cuisine-5.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/cuisine-6.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/cuisine-8.jpg" alt="Cuisine — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/entree-3.jpg" alt="Entrée — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/bureau.jpg" alt="Bureau — appartement Chalais" loading="lazy"></div>
+      <div class="gallery-more-item"><img src="./images/bureau-2.jpg" alt="Bureau — appartement Chalais" loading="lazy"></div>
+    </div>
     </div>
     <div style="margin-top: 16px; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9B9B9B; text-align: center; letter-spacing: 1px;">Appartement 3 pièces · Chalais · Entièrement rénové</div>
   </div>

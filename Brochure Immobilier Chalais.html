@@ -15,12 +15,14 @@
 </script>
 <script>
 (function () {
+  if (new URLSearchParams(location.search).has('pdf')) return;
   if (sessionStorage.getItem('sgarvl_brochure_access') === '1') return;
   document.documentElement.classList.add('sgarvl-gate-pending');
 })();
 </script>
 <style>
   html.sgarvl-gate-pending body { overflow: hidden; }
+  @media print { #sgarvl-gate { display: none !important; } }
   #sgarvl-gate {
     position: fixed; inset: 0; z-index: 100000;
     background: rgba(8,18,13,0.88); backdrop-filter: blur(8px);
@@ -2583,7 +2585,7 @@
 
   <!-- 01 COUVERTURE -->
   <section data-label="01 Couverture" style="position:relative;overflow:hidden;background:#1B2F28;">
-    <image-slot id="cover-main" placeholder="Photo principale de l'appartement" shape="rect" style="position:absolute;top:0;left:0;width:100%;height:100%;"></image-slot>
+    <image-slot id="cover-main" src="./images/cuisine-2.jpg" placeholder="Photo principale de l'appartement" shape="rect" style="position:absolute;top:0;left:0;width:100%;height:100%;"></image-slot>
     <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,rgba(0,0,0,0.04) 0%,rgba(0,0,0,0.06) 28%,rgba(12,22,17,0.55) 55%,rgba(10,19,15,0.93) 82%,rgba(10,19,15,1) 100%);"></div>
     <div style="position:absolute;top:0;left:0;right:0;padding:44px 80px;display:flex;justify-content:space-between;align-items:center;">
       <span style="font-family:var(--f-sans);font-size:14px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,0.9);">SGARVL SA</span>
@@ -2619,7 +2621,7 @@
         <div style="background:#1B2F28;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L18.9 12.2L29 16L18.9 19.8L16 30L13.1 19.8L3 16L13.1 12.2L16 2Z" stroke="#B8924A" stroke-width="1.5"/></svg><div><div style="font-family:var(--f-serif);font-size:30px;font-weight:600;color:white;line-height:1.2;margin-bottom:10px;">R&eacute;novation<br>compl&egrave;te</div><div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.38);">&Eacute;tat neuf</div></div></div>
         <div style="background:white;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 29C16 29 5 21 5 13C5 7.48 9.92 3 16 3C22.08 3 27 7.48 27 13C27 21 16 29 16 29Z" stroke="#B8924A" stroke-width="1.5"/><circle cx="16" cy="13" r="4" stroke="#B8924A" stroke-width="1.5"/></svg><div><div style="font-family:var(--f-serif);font-size:30px;font-weight:600;color:#1B2F28;line-height:1.2;margin-bottom:10px;">Centre<br>du village</div><div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Chalais</div></div></div>
         <div style="background:white;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="3" y="12" width="26" height="17" rx="1" stroke="#B8924A" stroke-width="1.5"/><path d="M3 12L16 4L29 12" stroke="#B8924A" stroke-width="1.5" stroke-linejoin="round"/></svg><div><div style="font-family:var(--f-serif);font-size:30px;font-weight:600;color:#1B2F28;line-height:1.2;margin-bottom:10px;">Grande<br>cave</div><div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Incluse</div></div></div>
-        <div style="background:white;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="23" rx="2" stroke="#B8924A" stroke-width="1.5"/><line x1="3" y1="13" x2="29" y2="13" stroke="#B8924A" stroke-width="1"/><line x1="10" y1="3" x2="10" y2="9" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round"/><line x1="22" y1="3" x2="22" y2="9" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round"/><path d="M9 22L13 26L23 19" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div style="font-family:var(--f-serif);font-size:30px;font-weight:600;color:#1B2F28;line-height:1.2;margin-bottom:10px;">Disponible</div><div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">&Agrave; convenir</div></div></div>
+        <div style="background:white;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="23" rx="2" stroke="#B8924A" stroke-width="1.5"/><line x1="3" y1="13" x2="29" y2="13" stroke="#B8924A" stroke-width="1"/><line x1="10" y1="3" x2="10" y2="9" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round"/><line x1="22" y1="3" x2="22" y2="9" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round"/><path d="M9 22L13 26L23 19" stroke="#B8924A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div style="font-family:var(--f-serif);font-size:30px;font-weight:600;color:#1B2F28;line-height:1.2;margin-bottom:10px;">De suite</div><div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Disponibilit&eacute;</div></div></div>
       </div>
       <div style="flex:0 0 auto;margin-top:28px;padding-top:24px;border-top:1px solid #E0D9CE;display:flex;justify-content:space-between;align-items:center;">
         <div style="font-family:var(--f-sans);font-size:13px;color:#7B7B7B;">Chalais &middot; Centre du village &middot; Valais &middot; CH-3966</div>
@@ -2646,7 +2648,7 @@
           </div>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;">
-          <image-slot id="desc-photo" placeholder="Photo interieure - sejour ou cuisine renovee" shape="rounded" style="flex:1;width:100%;min-height:0;"></image-slot>
+          <image-slot id="desc-photo" src="./images/salon-4.jpg" placeholder="Photo interieure - sejour ou cuisine renovee" shape="rounded" style="flex:1;width:100%;min-height:0;"></image-slot>
           <div style="font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;letter-spacing:0.5px;">Int&eacute;rieur r&eacute;nov&eacute; &mdash; aper&ccedil;u</div>
         </div>
       </div>
@@ -2664,13 +2666,11 @@
         <div>
           <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Surface habitable</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">53 m&sup2;</div></div>
           <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Nombre de pi&egrave;ces</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">3 pi&egrave;ces</div></div>
-          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">&Eacute;tage</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;color:#AAAAAA;font-style:italic;">&agrave; compl&eacute;ter</div></div>
+          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">&Eacute;tage</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">Rez</div></div>
           <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">&Eacute;tat du bien</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">Enti&egrave;rement r&eacute;nov&eacute;</div></div>
           <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Cave</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">Grande cave incluse</div></div>
-          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Charges PPE</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;color:#AAAAAA;font-style:italic;">&agrave; compl&eacute;ter</div></div>
-          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Chauffage</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;color:#AAAAAA;font-style:italic;">&agrave; compl&eacute;ter</div></div>
           <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Commune</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">Chalais &middot; Valais</div></div>
-          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Disponibilit&eacute;</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;color:#AAAAAA;font-style:italic;">&agrave; convenir</div></div>
+          <div style="display:flex;align-items:center;padding:20px 0;border-bottom:1px solid #E0D9CE;"><div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7B7B7B;">Disponibilit&eacute;</div><div style="flex:1;font-family:var(--f-sans);font-size:17px;font-weight:500;color:#252525;">De suite</div></div>
         </div>
         <div style="display:flex;align-items:center;padding:28px 32px;background:#1B2F28;margin-top:16px;">
           <div style="flex:0 0 44%;font-family:var(--f-sans);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#B8924A;">Prix de vente</div>
@@ -2710,13 +2710,36 @@
         <h2 style="font-family:var(--f-serif);font-size:46px;font-weight:500;color:#252525;line-height:1.15;">Galerie photos</h2>
       </div>
       <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr 1fr;gap:16px;min-height:0;">
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-salon" placeholder="Sejour" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">S&eacute;jour</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-cuisine" placeholder="Cuisine" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Cuisine</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-chambre" src="./images/chambre-1.jpg" placeholder="Chambre" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Chambre</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-salon" src="./images/salon.jpg" placeholder="Sejour" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">S&eacute;jour</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-cuisine" src="./images/cuisine.jpg" placeholder="Cuisine" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Cuisine</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-chambre" src="./images/chambre.jpg" placeholder="Chambre" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Chambre</div></div>
         <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-chambre-2" src="./images/chambre-2.jpg" placeholder="Chambre" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Chambre</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-sdb" placeholder="Salle de bain" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Salle de bain</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-cave" placeholder="Cave - rangement" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Cave</div></div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;grid-column:span 2;"><image-slot id="g-ext" placeholder="Vue exterieure - facade" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Ext&eacute;rieur</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-entree" src="./images/entree-3.jpg" placeholder="Entree" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Entr&eacute;e</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;"><image-slot id="g-bureau" src="./images/bureau.jpg" placeholder="Bureau" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Bureau</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden;grid-column:span 2;"><image-slot id="g-chambre-3" src="./images/chambre-3.jpg" placeholder="Chambre" shape="rect" style="flex:1;width:100%;min-height:0;"></image-slot><div style="flex:0 0 auto;font-family:var(--f-sans);font-size:11px;color:#7B7B7B;text-align:center;">Chambre</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06b GALERIE COMPLEMENTAIRE -->
+  <section data-label="06b Galerie complementaire" style="background:#F8F5EF;">
+    <div style="height:100%;padding:64px 80px 72px;display:flex;flex-direction:column;">
+      <div style="flex:0 0 auto;margin-bottom:28px;">
+        <div style="font-family:var(--f-sans);font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8924A;margin-bottom:12px;">Visuels</div>
+        <h2 style="font-family:var(--f-serif);font-size:40px;font-weight:500;color:#252525;line-height:1.15;">Int&eacute;rieurs en d&eacute;tail</h2>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;min-height:0;">
+        <img src="./images/salon.jpg" alt="Sejour" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/salon-3.jpg" alt="Sejour" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/salon-4.jpg" alt="Sejour" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/salon-5.jpg" alt="Sejour" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/cuisine-2.jpg" alt="Cuisine" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/cuisine-3.jpg" alt="Cuisine" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/cuisine-5.jpg" alt="Cuisine" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/cuisine-6.jpg" alt="Cuisine" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/cuisine-8.jpg" alt="Cuisine" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/entree-3.jpg" alt="Entree" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <img src="./images/bureau-2.jpg" alt="Bureau" style="width:100%;height:100%;object-fit:cover;display:block;">
       </div>
     </div>
   </section>
@@ -2804,6 +2827,7 @@
     document.body.style.overflow = '';
   }
 
+  if (new URLSearchParams(location.search).has('pdf')) return;
   if (sessionStorage.getItem(KEY) === '1') return;
 
   gate.hidden = false;
